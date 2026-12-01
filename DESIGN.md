@@ -97,5 +97,12 @@ cloud workspace and, later, to this repository folder on my computer.
   the folder, reviewed the code and pushed the commits to GitHub. I went through each module with
   the explanations and can explain every line, in particular why the visit counts and both
   generator states must be saved for the bit-for-bit resume.
+- **About the commit history:** the first 14 commits after "Initial commit" were made by the
+  agent in one session and copied into my clone together, so they all carry almost the same
+  time (within two seconds). I did not change their dates.
+- **What I wrote myself:** the test `test_resume_with_constant_step_size_matches_one_run` in
+  `tests/test_cli.py`, with hints from Claude on what to check, merged through pull request #1
+  after CI passed; this note; and the test of pull request #2 (`compare` gives the same output
+  twice).
 
 Every number in this file is one the program printed on a run of this code.
