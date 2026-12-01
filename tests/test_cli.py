@@ -183,3 +183,13 @@ def test_resume_with_constant_step_size_matches_one_run(tmp_path) -> None:
     assert split["days_trained"] == 1000
     assert split["half_life"] == "inf"
     assert split["q_sha256"] == once["q_sha256"]
+
+
+def test_compare_twice_gives_identical_output(tmp_path) -> None:
+    """Same command, same output: compare must print exactly the same JSON both times."""
+    args = ["compare", "--fee", "100", "--days", "500", "--n-seeds", "2"]
+    first = run(*args, cwd=tmp_path)
+    second = run(*args, cwd=tmp_path)
+    assert first.returncode == 0, first.stderr
+    assert second.returncode == 0, second.stderr
+    assert first.stdout == second.stdout
