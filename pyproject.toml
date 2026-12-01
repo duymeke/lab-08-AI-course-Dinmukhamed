@@ -1,0 +1,20 @@
+[project]
+name = "shoplearn"
+version = "1.0.0"
+description = "Q-learning for the Lab 07 shop, with checkpoints that resume bit for bit"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.3.5"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shoplearn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
