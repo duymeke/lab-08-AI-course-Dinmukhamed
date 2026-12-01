@@ -154,3 +154,10 @@ def test_bad_checkpoint_fails_cleanly(checkpoint_file, damage) -> None:
                  "--out", "out.json", cwd=target.parent)
     assert_clean_failure(resume)
     assert not (target.parent / "out.json").exists()
+
+
+def test_unwritable_out_fails_cleanly(tmp_path) -> None:
+    out = run("train", "--fee", "0", "--days", "10", "--seed", "0", "--out", "no/such/dir/c.json",
+              cwd=tmp_path)
+    assert_clean_failure(out)
+    assert "cannot write" in out.stderr
