@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+      - name: Install Python 3.12 and the locked dependencies
+        run: uv sync --locked --python 3.12
+      - name: Run the tests
+        run: uv run pytest -v
+      - name: Smoke-test the program as the README describes it
+        run: |
+          uv run python -m shoplearn train --fee 200 --days 1000 --seed 0 --out ckpt.json
+          uv run python -m shoplearn train --fee 200 --days 1000 --seed 0 --resume ckpt.json --out ckpt.json
+          uv run python -m shoplearn evaluate ckpt.json
