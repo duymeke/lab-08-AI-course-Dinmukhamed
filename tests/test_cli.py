@@ -161,3 +161,25 @@ def test_unwritable_out_fails_cleanly(tmp_path) -> None:
               cwd=tmp_path)
     assert_clean_failure(out)
     assert "cannot write" in out.stderr
+
+
+def test_resume_with_constant_step_size_matches_one_run(tmp_path) -> None:
+    """With --half-life inf the saved setting ("inf" in the file) must apply on resume."""
+    common = ["--fee", "50", "--seed", "4"]
+
+    one = run("train", *common, "--half-life", "inf", "--days", "1000", "--out", "once.json",
+              cwd=tmp_path)
+    assert one.returncode == 0, one.stderr
+
+    first = run("train", *common, "--half-life", "inf", "--days", "400", "--out", "s.json",
+                cwd=tmp_path)
+    assert first.returncode == 0, first.stderr
+
+    second = run("train", *common, "--days", "600", "--resume", "s.json", "--out", "s.json",
+                 cwd=tmp_path)
+    assert second.returncode == 0, second.stderr
+
+    once, split = evaluate(tmp_path / "once.json"), evaluate(tmp_path / "s.json")
+    assert split["days_trained"] == 1000
+    assert split["half_life"] == "inf"
+    assert split["q_sha256"] == once["q_sha256"]
